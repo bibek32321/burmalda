@@ -1,0 +1,23 @@
+import sqlite3
+
+db = sqlite3.connect("AnimalKingdom.db")
+c = db.cursor()
+
+c.execute("CREATE TABLE IF NOT EXISTS Animals (ID, Назва, Тип)")
+
+c.execute("INSERT INTO Animals VALUES (1, 'Лев', 'Ссавець')")
+c.execute("INSERT INTO Animals VALUES (2, 'Крокодил', 'Плазун')")
+c.execute("INSERT INTO Animals VALUES (3, 'Орел', 'Птах')")
+c.execute("INSERT INTO Animals VALUES (4, 'Морська черепаха', 'Плазун')")
+c.execute("INSERT INTO Animals VALUES (5, 'Мавпа', 'Ссавець')")
+
+c.execute("UPDATE Animals SET Назва = 'Сокіл' WHERE Назва = 'Орел'")
+
+c.execute("SELECT * FROM Animals WHERE Тип = 'Ссавець'")
+print(c.fetchall())
+
+c.execute("SELECT * FROM Animals")
+print(c.fetchall())
+
+db.commit()
+db.close()
